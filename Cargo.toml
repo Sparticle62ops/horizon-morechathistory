@@ -4,11 +4,21 @@ version = "1.0.0"
 edition = "2024"
 license = "CC0-1.0"
 publish = false
-description = "Expands the chat history cap from 100 entries to 16384: an exact 1:1 Horizon Rust port of MoreChatHistory (JackFred, CC0-1.0)."
+description = "Exact 1:1 Rust port of MoreChatHistory (upstream github.com/JackFred2/MoreChatHistory, CC0-1.0): raises the chat history cap from 100 to 16384 entries."
 
 [lib]
-path = "mixins/morechathistory/runtime.rs"
+path = "src/lib.rs"
 
-# The standalone test build compiles the game-touchpoint half out.
-[features]
-standalone = []
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[workspace]
+
+[workspace.package]
+edition = "2024"
+license = "CC0-1.0"
+rust-version = "1.95"
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"

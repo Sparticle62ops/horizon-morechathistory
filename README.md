@@ -9,8 +9,11 @@ recent-chat list.
 Upstream is one mixin: `ChatComponentMixin.morechathistory_changeMaxHistory`
 adds 16284 to the vanilla 100-message cap wherever the chat component enforces
 it (addMessageToDisplayQueue, addMessageToQueue, addRecentChat), taking the
-history from 100 to 16384 entries. This port maps that class code-for-code;
-the engine-bound ChatComponent surfaces sit behind `seams`, and nothing else
-about the chat paths changes.
+history from 100 to 16384 entries. This port maps that class code-for-code in
+`src/history.rs`, with the three capped call sites mirrored and tested. The
+engine's chat component enforces the cap inline, so applying it to the live
+chat waits on a Horizon mod API surface; see the gap section in
+`horizon-mod.toml` and the issue linked from the PR.
 
-Credited to sparticle.
+Licence: CC0-1.0 (upstream, carried). Credit: JackFred, ported by sparticle.
+Source: https://github.com/Sparticle62ops/horizon-morechathistory
