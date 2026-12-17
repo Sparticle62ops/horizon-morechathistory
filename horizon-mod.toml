@@ -35,7 +35,7 @@ Source: https://github.com/Sparticle62ops/horizon-morechathistory
 authors = ["JackFred2", "sparticle"]
 api = "0.2"
 side = "client"
-capabilities = []
+capabilities = ["registries"]
 
 [native]
 game = "26.3"
